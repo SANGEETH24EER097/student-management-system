@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard - Student Management System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    display:flex;
+    min-height:100vh;
+    background:#f4f7fc;
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:260px;
+    background:linear-gradient(180deg,#0f172a,#1e3a8a);
+    color:white;
+    padding:20px;
+    min-height:100vh;
+}
+
+.logo{
+    text-align:center;
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:40px;
+}
+
+.logo span{
+    color:#22c55e;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    margin:18px 0;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    display:block;
+    padding:12px 15px;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.menu a:hover{
+    background:rgba(255,255,255,0.15);
+}
+
+.menu a.active{
+    background:rgba(34,197,94,0.2);
+    border-left:4px solid #22c55e;
+}
+
+.menu i{
+    margin-right:10px;
+    width:20px;
+}
+
+/* Main */
+
+.main{
+    flex:1;
+    padding:30px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    color:#1e3a8a;
+}
+
+.logout{
+    background:#ef4444;
+    color:white;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.logout:hover{
+    background:#dc2626;
+}
+
+/* Cards */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.card h3{
+    color:#64748b;
+    margin-bottom:10px;
+    font-size:14px;
+}
+
+.card p{
+    font-size:28px;
+    font-weight:700;
+    color:#1e3a8a;
+}
+
+/* Charts */
+
+.chart-container{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    margin-bottom:30px;
+}
+
+.chart-container canvas{
+    max-height:300px;
+}
+
+/* Table */
+
+.table-box{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:500px;
+}
+
+th{
+    background:#1e3a8a;
+    color:white;
+    padding:12px;
+    text-align:left;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #e2e8f0;
+}
+
+@media(max-width:768px){
+    body{
+        flex-direction:column;
+    }
+    .sidebar{
+        width:100%;
+        min-height:auto;
+    }
+    .header{
+        flex-direction:column;
+        gap:15px;
+        text-align:center;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        Edu<span>Track</span>
+    </div>
+
+    <ul class="menu">
+
+        <li>
+            <a href="dashboard.html" class="active">
+                <i class="fas fa-home"></i>
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="students.html">
+                <i class="fas fa-user-graduate"></i>
+                Students
+            </a>
+        </li>
+
+        <li>
+            <a href="attendance.html">
+                <i class="fas fa-calendar-check"></i>
+                Attendance
+            </a>
+        </li>
+
+        <li>
+            <a href="marks.html">
+                <i class="fas fa-chart-line"></i>
+                Marks
+            </a>
+        </li>
+
+        <li>
+            <a href="profile.html">
+                <i class="fas fa-user"></i>
+                Profile
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- Main Content -->
+
+<div class="main">
+
+    <div class="header">
+
+        <h1><i class="fas fa-chart-pie"></i> Dashboard</h1>
+
+        <a href="index.html" class="logout" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+
+    </div>
+
+    <!-- Cards -->
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <p id="totalStudents">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Attendance</h3>
+            <p id="attendanceRate">0%</p>
+        </div>
+
+        <div class="card">
+            <h3>Passed Students</h3>
+            <p id="passedStudents">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Departments</h3>
+            <p id="totalDepartments">0</p>
+        </div>
+
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-container">
+
+        <h2><i class="fas fa-chart-bar"></i> Student Distribution by Department</h2>
+        <br>
+        <canvas id="myChart"></canvas>
+
+    </div>
+
+    <!-- Recent Students -->
+    <div class="table-box">
+
+        <h2><i class="fas fa-users"></i> Recent Students</h2>
+        <br>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                </tr>
+            </thead>
+            <tbody id="recentStudents">
+                <tr>
+                    <td colspan="4" style="text-align:center;color:#94a3b8;padding:20px;">
+                        <i class="fas fa-spinner fa-spin"></i> Loading...
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+// API Configuration
+const STUDENTS_API = 'http://localhost:5000/api/students';
+const ATTENDANCE_API = 'http://localhost:5000/api/attendance';
+const MARKS_API = 'http://localhost:5000/api/marks';
+let chartInstance = null;
+
+// Load dashboard data
+async function loadDashboard() {
+    try {
+        // Load students
+        const studentsRes = await fetch(STUDENTS_API);
+        const studentsData = await studentsRes.json();
+        
+        // Load attendance
+        const attendanceRes = await fetch(ATTENDANCE_API);
+        const attendanceData = await attendanceRes.json();
+        
+        // Load marks
+        const marksRes = await fetch(MARKS_API);
+        const marksData = await marksRes.json();
+        
+        // Update cards
+        if (studentsData.success) {
+            document.getElementById('totalStudents').textContent = studentsData.data.length || 0;
+            
+            // Count departments
+            const depts = new Set(studentsData.data.map(s => s.department));
+            document.getElementById('totalDepartments').textContent = depts.size || 0;
+            
+            // Update chart
+            updateChart(studentsData.data);
+            
+            // Update recent students
+            const recent = studentsData.data.slice(0, 5);
+            const tbody = document.getElementById('recentStudents');
+            
+            if (recent.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align:center;color:#94a3b8;padding:20px;">
+                            No students registered yet
+                        </td>
+                    </tr>
+                `;
+            } else {
+                tbody.innerHTML = recent.map((student, index) => `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td><strong>${student.name}</strong></td>
+                        <td>${student.department}</td>
+                        <td>${student.year}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+        
+        // Update attendance stats
+        if (attendanceData.success) {
+            document.getElementById('attendanceRate').textContent = 
+                (attendanceData.stats?.percentage || 0) + '%';
+        }
+        
+        // Update marks stats
+        if (marksData.success) {
+            document.getElementById('passedStudents').textContent = 
+                marksData.stats?.passCount || 0;
+        }
+        
+    } catch (error) {
+        console.error('Error loading dashboard:', error);
+    }
+}
+
+// Update chart
+function updateChart(students) {
+    const ctx = document.getElementById('myChart');
+    
+    // Group by department
+    const deptCount = {};
+    students.forEach(s => {
+        deptCount[s.department] = (deptCount[s.department] || 0) + 1;
+    });
+    
+    const labels = Object.keys(deptCount);
+    const data = Object.values(deptCount);
+    const colors = ['#22c55e', '#3b82f6', '#8b5cf6', '#f59e0b', '#ef4444', '#06b6d4'];
+    
+    if (chartInstance) {
+        chartInstance.destroy();
+    }
+    
+    chartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Students by Department',
+                data: data,
+                backgroundColor: colors.slice(0, labels.length),
+                borderRadius: 8,
+                borderSkipped: false,
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    }
+                }
+            }
+        }
+    });
+}
+
+// Logout
+function logout() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    window.location.href = 'index.html';
+}
+
+// Load on page load
+document.addEventListener('DOMContentLoaded', loadDashboard);
+
+// Auto-refresh every 30 seconds
+setInterval(loadDashboard, 30000);
+</script>
+
+</body>
+</html>

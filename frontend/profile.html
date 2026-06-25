@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+}
+
+/* Header */
+
+.header{
+    background:linear-gradient(135deg,#0f172a,#1e3a8a);
+    color:white;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header h1{
+    font-size:28px;
+}
+
+.back-btn{
+    background:#22c55e;
+    color:white;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:10px;
+}
+
+/* Profile Section */
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:40px auto;
+}
+
+.profile-card{
+    background:white;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    overflow:hidden;
+}
+
+.profile-top{
+    background:linear-gradient(135deg,#1e3a8a,#7c3aed);
+    height:180px;
+    position:relative;
+}
+
+.profile-image{
+    position:absolute;
+    bottom:-60px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.profile-image img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    border:5px solid white;
+    object-fit:cover;
+}
+
+.profile-body{
+    padding:80px 30px 30px;
+    text-align:center;
+}
+
+.profile-body h2{
+    color:#1e3a8a;
+    margin-bottom:10px;
+}
+
+.profile-body .role{
+    color:#64748b;
+    margin-bottom:20px;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin-top:30px;
+}
+
+.info-box{
+    background:#f8fafc;
+    padding:20px;
+    border-radius:15px;
+    text-align:left;
+}
+
+.info-box h4{
+    color:#1e3a8a;
+    margin-bottom:10px;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+}
+
+.info-box p{
+    color:#475569;
+    margin:0;
+    font-weight:500;
+}
+
+.edit-btn{
+    margin-top:25px;
+    background:#22c55e;
+    color:white;
+    border:none;
+    padding:12px 30px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.edit-btn:hover{
+    background:#16a34a;
+    transform:translateY(-2px);
+}
+
+/* Notification */
+.notification{
+    position:fixed;
+    top:20px;
+    right:20px;
+    padding:15px 25px;
+    border-radius:10px;
+    color:white;
+    font-weight:500;
+    z-index:9999;
+    animation:slideIn 0.5s ease;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+.notification.success{
+    background:#22c55e;
+}
+
+.notification.error{
+    background:#ef4444;
+}
+
+@keyframes slideIn{
+    from{transform:translateX(100%);opacity:0;}
+    to{transform:translateX(0);opacity:1;}
+}
+
+@keyframes slideOut{
+    from{transform:translateX(0);opacity:1;}
+    to{transform:translateX(100%);opacity:0;}
+}
+
+@media(max-width:768px){
+    .header{
+        flex-direction:column;
+        gap:15px;
+        text-align:center;
+    }
+    .profile-body{
+        padding:80px 15px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+    <h1>
+        <i class="fas fa-user"></i>
+        Profile
+    </h1>
+
+    <a href="dashboard.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Dashboard
+    </a>
+
+</div>
+
+<div class="container">
+
+    <div class="profile-card">
+
+        <div class="profile-top">
+
+            <div class="profile-image">
+
+                <img id="profileAvatar" src="https://i.pravatar.cc/300" alt="Profile">
+
+            </div>
+
+        </div>
+
+        <div class="profile-body">
+
+            <h2 id="profileName">Loading...</h2>
+
+            <p class="role" id="profileRole">Student Management System</p>
+
+            <button class="edit-btn" onclick="editProfile()">
+                <i class="fas fa-edit"></i> Edit Profile
+            </button>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <h4>Full Name</h4>
+                    <p id="infoName">-</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>Email</h4>
+                    <p id="infoEmail">-</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>Role</h4>
+                    <p id="infoRole">-</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>Account Created</h4>
+                    <p id="infoCreated">-</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+// API Configuration
+const AUTH_API = 'http://localhost:5000/api/auth';
+
+// Check if logged in
+const token = localStorage.getItem('token');
+if (!token) {
+    window.location.href = 'login.html';
+}
+
+// Load profile
+async function loadProfile() {
+    try {
+        const response = await fetch(`${AUTH_API}/profile`, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || 'Failed to load profile');
+        }
+
+        const user = result.data;
+
+        document.getElementById('profileName').textContent =
+            user.name || 'No Name';
+
+        document.getElementById('profileRole').textContent =
+            user.role === 'admin'
+                ? 'Administrator'
+                : (user.role || 'User');
+
+        document.getElementById('infoName').textContent =
+            user.name || '-';
+
+        document.getElementById('infoEmail').textContent =
+            user.email || '-';
+
+        document.getElementById('infoRole').textContent =
+            user.role || 'User';
+
+        document.getElementById('infoCreated').textContent =
+            user.createdAt
+                ? new Date(user.createdAt).toLocaleDateString()
+                : 'Today';
+
+        document.getElementById('profileAvatar').src =
+            `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=22c55e&color=fff&bold=true`;
+
+    } catch (error) {
+        console.error('Profile Load Error:', error);
+        showNotification(error.message || 'Failed to load profile', 'error');
+    }
+}
+
+// Edit profile
+function editProfile() {
+    const name = document.getElementById('infoName').textContent;
+    const email = document.getElementById('infoEmail').textContent;
+    
+    const newName = prompt('Enter new name:', name);
+    if (newName && newName.trim()) {
+        updateProfile({ name: newName.trim() });
+    }
+}
+
+async function updateProfile(data) {
+    try {
+        const response = await fetch(`${AUTH_API}/profile`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || 'Failed to update profile');
+        }
+
+        showNotification('Profile updated successfully!', 'success');
+
+        loadProfile();
+
+    } catch (error) {
+        console.error('Update Profile Error:', error);
+        showNotification(error.message || 'Failed to update profile', 'error');
+    }
+}
+
+// Notification system
+function showNotification(message, type = 'success') {
+    document.querySelectorAll('.notification').forEach(n => n.remove());
+    
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.5s ease forwards';
+        setTimeout(() => notification.remove(), 500);
+    }, 3000);
+}
+
+// Load on page load
+document.addEventListener('DOMContentLoaded', loadProfile);
+</script>
+
+</body>
+</html>

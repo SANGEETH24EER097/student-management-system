@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Attendance Management</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+}
+
+/* Header */
+
+.header{
+    background:linear-gradient(135deg,#0f172a,#1e3a8a);
+    color:white;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header h1{
+    font-size:28px;
+}
+
+.back-btn{
+    background:#22c55e;
+    color:white;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:10px;
+}
+
+/* Container */
+
+.container{
+    width:90%;
+    margin:30px auto;
+}
+
+/* Cards */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.card h3{
+    color:#64748b;
+    margin-bottom:10px;
+    font-size:14px;
+}
+
+.card p{
+    font-size:28px;
+    font-weight:700;
+    color:#1e3a8a;
+}
+
+/* Search */
+
+.search-box{
+    margin-bottom:20px;
+}
+
+.search-box input{
+    width:100%;
+    padding:12px 15px;
+    border:1px solid #e2e8f0;
+    border-radius:10px;
+    outline:none;
+}
+
+.search-box input:focus{
+    border-color:#22c55e;
+}
+
+/* Table */
+
+.table-card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:600px;
+}
+
+th{
+    background:#1e3a8a;
+    color:white;
+    padding:12px;
+    text-align:left;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #e2e8f0;
+}
+
+.present{
+    background:#22c55e;
+    color:white;
+    padding:4px 16px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.absent{
+    background:#ef4444;
+    color:white;
+    padding:4px 16px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.mark-btn{
+    background:#1e3a8a;
+    color:white;
+    border:none;
+    padding:6px 16px;
+    border-radius:6px;
+    cursor:pointer;
+    margin-right:5px;
+    transition:0.3s;
+}
+
+.mark-btn:hover{
+    background:#1e40af;
+}
+
+.status-select{
+    padding:4px 8px;
+    border-radius:6px;
+    border:1px solid #e2e8f0;
+    outline:none;
+}
+
+/* Notification */
+.notification{
+    position:fixed;
+    top:20px;
+    right:20px;
+    padding:15px 25px;
+    border-radius:10px;
+    color:white;
+    font-weight:500;
+    z-index:9999;
+    animation:slideIn 0.5s ease;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+.notification.success{
+    background:#22c55e;
+}
+
+.notification.error{
+    background:#ef4444;
+}
+
+@keyframes slideIn{
+    from{transform:translateX(100%);opacity:0;}
+    to{transform:translateX(0);opacity:1;}
+}
+
+@keyframes slideOut{
+    from{transform:translateX(0);opacity:1;}
+    to{transform:translateX(100%);opacity:0;}
+}
+
+@media(max-width:768px){
+    .header{
+        flex-direction:column;
+        gap:15px;
+        text-align:center;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <h1>
+        <i class="fas fa-calendar-check"></i>
+        Attendance Management
+    </h1>
+
+    <a href="dashboard.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Dashboard
+    </a>
+
+</div>
+
+<div class="container">
+
+    <!-- Statistics -->
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <p id="totalStudents">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Present Today</h3>
+            <p id="presentCount">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Absent Today</h3>
+            <p id="absentCount">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Attendance Rate</h3>
+            <p id="attendanceRate">0%</p>
+        </div>
+
+    </div>
+
+    <!-- Search -->
+    <div class="search-box">
+
+        <input type="text" id="searchInput"
+        placeholder="🔍 Search Student Name..." onkeyup="searchAttendance()">
+
+    </div>
+
+    <!-- Attendance Table -->
+    <div class="table-card">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="attendanceTableBody">
+                <tr>
+                    <td colspan="6" style="text-align:center;color:#94a3b8;padding:30px;">
+                        <i class="fas fa-spinner fa-spin"></i> Loading attendance...
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+// API Configuration
+const ATTENDANCE_API = 'http://localhost:5000/api/attendance';
+const STUDENTS_API = 'http://localhost:5000/api/students';
+
+// Load attendance data
+async function loadAttendance() {
+    try {
+        // Get students first
+        const studentsRes = await fetch(STUDENTS_API);
+        const studentsData = await studentsRes.json();
+        
+        if (!studentsData.success) {
+            throw new Error('Failed to load students');
+        }
+        
+        const students = studentsData.data;
+        
+        // Get attendance
+        const attendanceRes = await fetch(ATTENDANCE_API);
+        const attendanceData = await attendanceRes.json();
+        
+        // Update stats
+        document.getElementById('totalStudents').textContent = students.length || 0;
+        
+        if (attendanceData.success) {
+            document.getElementById('presentCount').textContent = attendanceData.stats?.present || 0;
+            document.getElementById('absentCount').textContent = attendanceData.stats?.absent || 0;
+            document.getElementById('attendanceRate').textContent = (attendanceData.stats?.percentage || 0) + '%';
+        }
+        
+        // Display attendance table
+        const tbody = document.getElementById('attendanceTableBody');
+        
+        if (students.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" style="text-align:center;color:#94a3b8;padding:30px;">
+                        <i class="fas fa-user-graduate"></i> No students available
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+        
+        // Show each student with attendance status
+        tbody.innerHTML = students.map((student, index) => {
+            // Check if attendance exists for today
+            const today = new Date().toISOString().split('T')[0];
+            const existing = attendanceData.data?.find(a => 
+                a.studentId?._id === student._id && 
+                new Date(a.date).toISOString().split('T')[0] === today
+            );
+            
+            const status = existing?.status || 'Not Marked';
+            const statusClass = status === 'Present' ? 'present' : status === 'Absent' ? 'absent' : '';
+            
+            return `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td><strong>${student.name}</strong></td>
+                    <td>${student.department}</td>
+                    <td>${student.year}</td>
+                    <td>
+                        <span class="${statusClass}" style="${!statusClass ? 'color:#94a3b8;' : ''}">
+                            ${status}
+                        </span>
+                    </td>
+                    <td>
+                        <select class="status-select" id="status-${student._id}">
+                            <option value="Present" ${status === 'Present' ? 'selected' : ''}>Present</option>
+                            <option value="Absent" ${status === 'Absent' ? 'selected' : ''}>Absent</option>
+                        </select>
+                        <button class="mark-btn" onclick="markAttendance('${student._id}')">
+                            <i class="fas fa-check"></i> Mark
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+        
+    } catch (error) {
+        console.error('Error loading attendance:', error);
+        document.getElementById('attendanceTableBody').innerHTML = `
+            <tr>
+                <td colspan="6" style="text-align:center;color:#ef4444;padding:30px;">
+                    <i class="fas fa-exclamation-circle"></i> Failed to load data. Is the server running?
+                </td>
+            </tr>
+        `;
+    }
+}
+
+// Mark attendance
+async function markAttendance(studentId) {
+    const status = document.getElementById(`status-${studentId}`).value;
+    
+    try {
+        const response = await fetch(ATTENDANCE_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+                studentId, 
+                status,
+                date: new Date().toISOString()
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+            showNotification(`✅ Attendance marked as ${status}!`, 'success');
+            loadAttendance();
+        } else {
+            showNotification('❌ ' + (data.message || 'Failed to mark attendance'), 'error');
+        }
+    } catch (error) {
+        console.error('Error marking attendance:', error);
+        showNotification('❌ Network error. Check if server is running.', 'error');
+    }
+}
+
+// Search attendance
+function searchAttendance() {
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    const rows = document.querySelectorAll('#attendanceTableBody tr');
+    
+    rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(search) ? '' : 'none';
+    });
+}
+
+// Notification system
+function showNotification(message, type = 'success') {
+    document.querySelectorAll('.notification').forEach(n => n.remove());
+    
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.5s ease forwards';
+        setTimeout(() => notification.remove(), 500);
+    }, 3000);
+}
+
+// Load on page load
+document.addEventListener('DOMContentLoaded', loadAttendance);
+
+// Auto-refresh every 30 seconds
+setInterval(loadAttendance, 30000);
+</script>
+
+</body>
+</html>

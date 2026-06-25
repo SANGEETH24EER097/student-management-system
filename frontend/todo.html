@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List - EduTrack</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #003366, #00509e, #00a8ff);
+            padding: 20px;
+        }
+
+        /* Navbar */
+        nav {
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 51, 102, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .logo span { color: #00ff99; }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover { color: #00ff99; }
+        .nav-links a.active { color: #00ff99; }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .home-btn {
+            background: #00ff99;
+            color: #003366;
+            padding: 8px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .home-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 255, 153, 0.4);
+        }
+
+        .logout-btn {
+            background: #ff1744;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logout-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 23, 68, 0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            color: white;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .header h1 span {
+            color: #00ff99;
+        }
+
+        .header p {
+            opacity: 0.8;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stat-card .number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00ff99;
+        }
+
+        .stat-card .label {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+
+        /* Add Task */
+        .add-task {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .add-task input {
+            flex: 1;
+            padding: 14px 18px;
+            border: none;
+            border-radius: 12px;
+            outline: none;
+            font-size: 15px;
+            min-width: 200px;
+            background: white;
+            color: #003366;
+        }
+
+        .add-task input::placeholder {
+            color: #94a3b8;
+        }
+
+        .add-task select {
+            padding: 14px 18px;
+            border: none;
+            border-radius: 12px;
+            outline: none;
+            font-size: 15px;
+            background: white;
+            color: #003366;
+            min-width: 130px;
+            cursor: pointer;
+        }
+
+        .add-task .add-btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #00c853, #00a8ff);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-task .add-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 200, 83, 0.3);
+        }
+
+        /* Filter */
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filters button {
+            padding: 8px 20px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 30px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 500;
+            font-size: 13px;
+        }
+
+        .filters button:hover {
+            border-color: #00ff99;
+        }
+
+        .filters button.active {
+            background: #00ff99;
+            color: #003366;
+            border-color: #00ff99;
+        }
+
+        /* Todo List */
+        .todo-list {
+            list-style: none;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 18px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            transition: 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .todo-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .todo-item.completed {
+            opacity: 0.6;
+            border-left-color: #00ff99;
+        }
+
+        .todo-item.completed .todo-text {
+            text-decoration: line-through;
+        }
+
+        .todo-item .todo-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            flex-shrink: 0;
+            background: transparent;
+            color: transparent;
+        }
+
+        .todo-item .todo-check:hover {
+            border-color: #00ff99;
+        }
+
+        .todo-item.completed .todo-check {
+            background: #00ff99;
+            border-color: #00ff99;
+            color: #003366;
+        }
+
+        .todo-item .todo-text {
+            flex: 1;
+            font-size: 15px;
+            word-break: break-word;
+        }
+
+        .todo-item .todo-priority {
+            font-size: 11px;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .todo-priority.high {
+            background: #ff1744;
+            color: white;
+        }
+
+        .todo-priority.medium {
+            background: #ff9100;
+            color: white;
+        }
+
+        .todo-priority.low {
+            background: #00c853;
+            color: white;
+        }
+
+        .todo-item .todo-date {
+            font-size: 12px;
+            opacity: 0.5;
+            flex-shrink: 0;
+        }
+
+        .todo-item .todo-delete {
+            background: transparent;
+            border: none;
+            color: rgba(255,255,255,0.3);
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.3s;
+            padding: 5px;
+            flex-shrink: 0;
+        }
+
+        .todo-item .todo-delete:hover {
+            color: #ff1744;
+            transform: scale(1.2);
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            opacity: 0.5;
+        }
+
+        .empty-message i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 500;
+            z-index: 9999;
+            animation: slideIn 0.5s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+        }
+
+        .notification.success {
+            background: #00c853;
+        }
+
+        .notification.error {
+            background: #ff1744;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+            opacity: 0.5;
+        }
+
+        /* Responsive */
+        @media(max-width: 768px) {
+            .nav-links { display: none; }
+            .container { padding: 20px; }
+            .header h1 { font-size: 24px; }
+            .add-task { flex-direction: column; }
+            .add-task input, .add-task select, .add-task .add-btn {
+                width: 100%;
+                min-width: unset;
+            }
+            .todo-item {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .todo-item .todo-date {
+                width: 100%;
+                text-align: right;
+            }
+            .nav-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">Edu<span>Track</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="students.html">Students</a></li>
+            <li><a href="attendance.html">Attendance</a></li>
+            <li><a href="marks.html">Marks</a></li>
+            <li><a href="todo.html" class="active">To-Do</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <a href="index.html" class="home-btn">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="login.html" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-tasks"></i> To-Do <span>List</span></h1>
+            <p>Manage your daily tasks and stay organized</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="number" id="totalTasks">0</div>
+                <div class="label">Total Tasks</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="completedTasks">0</div>
+                <div class="label">Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="pendingTasks">0</div>
+                <div class="label">Pending</div>
+            </div>
+        </div>
+
+        <!-- Add Task -->
+        <div class="add-task">
+            <input type="text" id="taskInput" placeholder="What do you need to do?" maxlength="200">
+            <select id="prioritySelect">
+                <option value="low">🟢 Low Priority</option>
+                <option value="medium" selected>🟡 Medium Priority</option>
+                <option value="high">🔴 High Priority</option>
+            </select>
+            <button class="add-btn" onclick="addTask()">
+                <i class="fas fa-plus"></i> Add Task
+            </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <button class="active" data-filter="all" onclick="filterTasks('all')">All</button>
+            <button data-filter="pending" onclick="filterTasks('pending')">Pending</button>
+            <button data-filter="completed" onclick="filterTasks('completed')">Completed</button>
+            <button data-filter="high" onclick="filterTasks('high')">🔴 High</button>
+            <button data-filter="medium" onclick="filterTasks('medium')">🟡 Medium</button>
+            <button data-filter="low" onclick="filterTasks('low')">🟢 Low</button>
+        </div>
+
+        <!-- Todo List -->
+        <ul class="todo-list" id="todoList">
+            <li class="empty-message">
+                <i class="fas fa-clipboard-list"></i>
+                No tasks yet. Add your first task above!
+            </li>
+        </ul>
+
+        <!-- Footer -->
+        <div class="footer">
+            © 2026 EduTrack - Engineering Student Management System
+        </div>
+
+    </div>
+
+    <script>
+        // Todo List Data
+        let todos = [];
+        let currentFilter = 'all';
+
+        // Load todos from localStorage
+        function loadTodos() {
+            const saved = localStorage.getItem('edutrack_todos');
+            if (saved) {
+                todos = JSON.parse(saved);
+            } else {
+                // Add sample tasks
+                todos = [
+                    {
+                        id: Date.now() + 1,
+                        text: 'Complete student registration form',
+                        priority: 'high',
+                        completed: false,
+                        createdAt: new Date().toISOString()
+                    },
+                    {
+                        id: Date.now() + 2,
+                        text: 'Review attendance reports',
+                        priority: 'medium',
+                        completed: false,
+                        createdAt: new Date().toISOString()
+                    },
+                    {
+                        id: Date.now() + 3,
+                        text: 'Update student marks',
+                        priority: 'low',
+                        completed: true,
+                        createdAt: new Date().toISOString()
+                    }
+                ];
+                saveTodos();
+            }
+            renderTodos();
+        }
+
+        // Save todos to localStorage
+        function saveTodos() {
+            localStorage.setItem('edutrack_todos', JSON.stringify(todos));
+            updateStats();
+        }
+
+        // Add new task
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const priority = document.getElementById('prioritySelect').value;
+            const text = input.value.trim();
+
+            if (!text) {
+                showNotification('Please enter a task', 'error');
+                return;
+            }
+
+            const newTodo = {
+                id: Date.now(),
+                text: text,
+                priority: priority,
+                completed: false,
+                createdAt: new Date().toISOString()
+            };
+
+            todos.unshift(newTodo);
+            saveTodos();
+            renderTodos();
+            input.value = '';
+            input.focus();
+
+            showNotification('✅ Task added successfully!', 'success');
+        }
+
+        // Toggle task completion
+        function toggleTask(id) {
+            const todo = todos.find(t => t.id === id);
+            if (todo) {
+                todo.completed = !todo.completed;
+                saveTodos();
+                renderTodos();
+            }
+        }
+
+        // Delete task
+        function deleteTask(id) {
+            if (!confirm('Delete this task?')) return;
+            todos = todos.filter(t => t.id !== id);
+            saveTodos();
+            renderTodos();
+            showNotification('🗑️ Task deleted', 'success');
+        }
+
+        // Filter tasks
+        function filterTasks(filter) {
+            currentFilter = filter;
+            // Update active button
+            document.querySelectorAll('.filters button').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.filter === filter) {
+                    btn.classList.add('active');
+                }
+            });
+            renderTodos();
+        }
+
+        // Render todos
+        function renderTodos() {
+            const list = document.getElementById('todoList');
+            let filtered = [...todos];
+
+            // Apply filter
+            if (currentFilter === 'pending') {
+                filtered = filtered.filter(t => !t.completed);
+            } else if (currentFilter === 'completed') {
+                filtered = filtered.filter(t => t.completed);
+            } else if (currentFilter === 'high') {
+                filtered = filtered.filter(t => t.priority === 'high');
+            } else if (currentFilter === 'medium') {
+                filtered = filtered.filter(t => t.priority === 'medium');
+            } else if (currentFilter === 'low') {
+                filtered = filtered.filter(t => t.priority === 'low');
+            }
+
+            if (filtered.length === 0) {
+                list.innerHTML = `
+                    <li class="empty-message">
+                        <i class="fas fa-clipboard-list"></i>
+                        ${todos.length === 0 ? 'No tasks yet. Add your first task above!' : 'No tasks match this filter'}
+                    </li>
+                `;
+                return;
+            }
+
+            // Sort: pending first, then by priority
+            filtered.sort((a, b) => {
+                if (a.completed !== b.completed) return a.completed ? 1 : -1;
+                const priorityOrder = { high: 0, medium: 1, low: 2 };
+                return priorityOrder[a.priority] - priorityOrder[b.priority];
+            });
+
+            list.innerHTML = filtered.map(todo => {
+                const priorityLabels = {
+                    high: '🔴 High',
+                    medium: '🟡 Medium',
+                    low: '🟢 Low'
+                };
+                const date = new Date(todo.createdAt);
+                const dateStr = date.toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                return `
+                    <li class="todo-item ${todo.completed ? 'completed' : ''}">
+                        <button class="todo-check" onclick="toggleTask(${todo.id})">
+                            ${todo.completed ? '<i class="fas fa-check"></i>' : ''}
+                        </button>
+                        <span class="todo-text">${escapeHtml(todo.text)}</span>
+                        <span class="todo-priority ${todo.priority}">${priorityLabels[todo.priority]}</span>
+                        <span class="todo-date"><i class="far fa-clock"></i> ${dateStr}</span>
+                        <button class="todo-delete" onclick="deleteTask(${todo.id})">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </li>
+                `;
+            }).join('');
+
+            updateStats();
+        }
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('totalTasks').textContent = todos.length;
+            document.getElementById('completedTasks').textContent = todos.filter(t => t.completed).length;
+            document.getElementById('pendingTasks').textContent = todos.filter(t => !t.completed).length;
+        }
+
+        // Escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            document.querySelectorAll('.notification').forEach(n => n.remove());
+
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+                ${message}
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.5s ease forwards';
+                setTimeout(() => notification.remove(), 500);
+            }, 3000);
+        }
+
+        // Keyboard shortcut: Enter to add task
+        document.getElementById('taskInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                addTask();
+            }
+        });
+
+        // Load todos on page load
+        loadTodos();
+    </script>
+
+</body>
+</html>
